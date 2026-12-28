@@ -1,0 +1,75 @@
+# Tells the people who watch this repository's releases that a new issue is on the site.
+#
+# It makes one release for each issue page, once, after that page answers at its public address.
+# GitHub's own mail about the release carries the link. A correction or a rebuild of a page that
+# already has its release makes no second one. No model runs here: the job reads folder names and one
+# page title, and that is all.
+name: New issue notice
+
+on:
+  # After GitHub Pages has built the site from the branch it serves.
+  page_build:
+  # By hand, from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: new-issue-notice
+  cancel-in-progress: false
+
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Make a release for each issue page that has none yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SITE: https://jmtannous-collab.github.io/ai-patch-notes-site
+        run: |
+          set -euo pipefail
+          # Each line: a folder of the site that holds one page for each issue, and the word its releases are tagged with.
+          for pair in "issues issue" "daily daily"; do
+            set -- $pair
+            folder=$1
+            word=$2
+            if ! gh api "repos/$REPO/contents/$folder" --jq '.[] | select(.type == "dir") | .name' > names.txt 2> /dev/null; then
+              echo "The site has no folder named $folder."
+              continue
+            fi
+            while read -r name; do
+              # A folder name is letters, digits and hyphens. Anything else is left alone.
+              case "$name" in
+                '' | *[!a-z0-9-]*) echo "Left alone: a folder with an unexpected name."; continue ;;
+              esac
+              tag="$word-$name"
+              if gh api "repos/$REPO/releases/tags/$tag" > /dev/null 2>&1; then
+                continue
+              fi
+              url="$SITE/$folder/$name/"
+              # Wait for the page to answer at its public address, for ten minutes at most.
+              found=no
+              for try in $(seq 1 40); do
+                if curl --fail --silent --show-error --location --max-time 20 --output page.html "$url"; then
+                  found=yes
+                  break
+                fi
+                sleep 15
+              done
+              if [ "$found" != yes ]; then
+                echo "$url does not answer yet, so no release was made for it. The next run tries again."
+                continue
+              fi
+              # The page's own title, as the site wrote it for link previews.
+              title=$(grep -o '<meta property="og:title" content="[^"]*"' page.html | head -n 1 | sed -e 's/^.*content="//' -e 's/"$//' -e 's/&amp;/\&/g' -e "s/&#39;/'/g" -e 's/&quot;/"/g' -e 's/&lt;/</g' -e 's/&gt;/>/g' || true)
+              if [ -z "$title" ]; then
+                title="AI Patch Notes, $name"
+              fi
+              printf '%s is on the site:\n\n%s\n' "$title" "$url" > notes.md
+              gh release create "$tag" --repo "$REPO" --title "$title" --notes-file notes.md
+              echo "Made the release $tag for $url"
+            done < names.txt
+          done

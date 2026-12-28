@@ -1,0 +1,80 @@
+/* A plain, text-first page: one column, system fonts, no image, no script.
+   Colours are named once here. The accessibility test reads these pairs and checks their contrast. */
+:root {
+  color-scheme: light dark;
+  --text: #1c1c1c;
+  --muted: #555555;
+  --background: #fdfdfb;
+  --link: #0a4f96;
+  --rule: #c9c9c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ececea;
+    --muted: #b0b0ac;
+    --background: #171717;
+    --link: #93bdf9;
+    --rule: #44443f;
+  }
+}
+
+html {
+  font: 106%/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 1rem 1.25rem 4rem;
+  color: var(--text);
+  background: var(--background);
+  overflow-wrap: break-word; /* a long name or address wraps on a narrow screen and never scrolls sideways */
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -100rem; }
+.skip:focus { position: static; display: inline-block; padding: 0.5rem 0; }
+
+header.site, footer.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; }
+header.site { justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 0.75rem; }
+header.site .name { font-weight: 600; text-decoration: none; }
+header.site .tagline { margin: 0; font-size: 0.9rem; color: var(--muted); }
+footer.site { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 0.75rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+header.site a, footer.site a { display: inline-block; padding: 0.35rem 0; }
+
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 2rem 0 0.25rem; }
+h1 a { color: inherit; }
+h2 { font-size: 1.15rem; line-height: 1.3; margin: 2.25rem 0 0.5rem; }
+p, ul, ol { margin: 0.6rem 0; }
+.date { color: var(--muted); margin-top: 0; }
+
+h3 { font-size: 1.02rem; line-height: 1.35; margin: 1.5rem 0 0.25rem; }
+.date span, .intro { color: var(--muted); }
+
+/* "At a glance": the list numbers its own lines, so a screen reader and a reader mode get the numbers too. */
+nav.glance { border-bottom: 1px solid var(--rule); padding-bottom: 1rem; }
+nav.glance ol { display: block; padding-left: 1.9rem; }
+nav.glance li { margin: 0.45rem 0; }
+nav.glance li::marker { font-weight: 700; }
+nav.glance a { display: inline-block; padding: 0.1rem 0; }
+
+section.group > h2 { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+section.item { scroll-margin-top: 1rem; }
+section.item:target h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+/* A note for game developers is told apart by its label and by a rule at its side, not by colour alone. */
+.game { border-left: 3px solid var(--rule); padding-left: 0.75rem; }
+.source { color: var(--muted); font-size: 0.92rem; }
+
+ul.quick, ul.issues, ul.log { padding-left: 1.2rem; }
+ul.quick li, ul.issues li, ul.log li, section.past li { margin: 0.35rem 0; }
+section.past h2 { margin-bottom: 0; }
+
+footer.made { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 0.5rem; color: var(--muted); font-size: 0.92rem; }
+footer.made ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; padding: 0; }
+footer.made a { display: inline-block; padding: 0.2rem 0; }
+
+/* The plain-text page: the text and nothing else. It wraps, so it never scrolls sideways. */
+pre { font: 0.95rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 1rem 0; }

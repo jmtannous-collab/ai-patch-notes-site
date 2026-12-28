@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:jmtannous-collab.github.io,2026:ai-patch-notes</id>
+  <title>AI Patch Notes by JMT</title>
+  <link href="https://jmtannous-collab.github.io/ai-patch-notes-site/"/>
+  <link rel="self" href="https://jmtannous-collab.github.io/ai-patch-notes-site/feed.xml"/>
+  <updated>2026-12-29T12:00:00Z</updated>
+  <author><name>JMT</name></author>
+  <entry>
+    <id>tag:jmtannous-collab.github.io,2026:ai-patch-notes:2026-W53</id>
+    <title>AI Patch Notes, 29 December 2026</title>
+    <link href="https://jmtannous-collab.github.io/ai-patch-notes-site/issues/2026-w53/"/>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <content type="html">&lt;ol&gt;&lt;li&gt;The API can miss the schema on Opus 5.6 or Sonnet 5.6, so apps have to handle a new stop reason, or a 400 error on Amazon Bedrock&lt;/li&gt;&lt;li&gt;Claude Code 2.1.354 makes Opus 5.6 and Sonnet 5.6 the default Opus and Sonnet models on most plans and providers, with effort starting at medium on both&lt;/li&gt;&lt;li&gt;A Claude API beta can return a token that resumes a response stopped at its output limit or the server timeout, and tokens expire after 24 hours&lt;/li&gt;&lt;li&gt;Anthropic priced Opus 5.6 and Sonnet 5.6 the same as the previous generation, which makes re-running evals and agent harnesses worthwhile&lt;/li&gt;&lt;li&gt;Meta released Muse Glimmer 1.5, a 30B open model for coding and agents that is built to run on a 32 GB Mac or one consumer GPU&lt;/li&gt;&lt;li&gt;Artificial Analysis has Opus 5.6 at low effort outscoring its predecessor at maximum effort, so lower effort settings may be enough for many agent workloads&lt;/li&gt;&lt;li&gt;OpenCode has its agent write JavaScript scripts that call tools, and reports about 15% fewer steps and about 18% fewer tokens read&lt;/li&gt;&lt;li&gt;Codex CLI 0.180.0 makes automatic approval review the default in eligible workspace-write sessions and fixes Linux sandbox permission enforcement&lt;/li&gt;&lt;li&gt;METR reports that simulated rogue-agent attacks got past both blocking classifiers at Anthropic 85% of the time, and 55% when made deliberately more obvious&lt;/li&gt;&lt;li&gt;Versions 1.1.5 to 1.1.13 of adalflow on PyPI carried a credential stealer that runs on import and can survive an uninstall&lt;/li&gt;&lt;li&gt;On ten small tasks, four models passed every run with only bash and used 20% to 38% fewer input tokens&lt;/li&gt;&lt;li&gt;A run that an agent marks as done can still be wrong, as 76% of such runs scored below 0.5 in a new benchmark&lt;/li&gt;&lt;li&gt;Sholto Douglas of Anthropic advises regularly clearing out the rules that 5.6 writes for itself, because the model over-applies rules&lt;/li&gt;&lt;li&gt;A data step that an agent writes needs row counts and diffs, as one unverified report of silently removed data suggests&lt;/li&gt;&lt;/ol&gt;</content>
+  </entry>
+</feed>
