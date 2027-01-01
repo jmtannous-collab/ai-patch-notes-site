@@ -44,6 +44,10 @@ header.site .tagline { margin: 0; font-size: 0.9rem; color: var(--muted); }
 footer.site { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 0.75rem; }
 nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
 header.site a, footer.site a { display: inline-block; padding: 0.35rem 0; }
+/* The tabs. The one the page belongs to is told apart by weight and by a line, not by colour alone. */
+header.site nav a { padding: 0.5rem 0.1rem; text-decoration: none; border-bottom: 3px solid transparent; }
+header.site nav a:hover { border-bottom-color: var(--rule); }
+header.site nav a[aria-current] { color: var(--text); font-weight: 700; border-bottom-color: var(--link); }
 
 h1 { font-size: 1.6rem; line-height: 1.25; margin: 2rem 0 0.25rem; }
 h1 a { color: inherit; }
